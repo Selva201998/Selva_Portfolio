@@ -15,7 +15,7 @@ export default function Contact() {
                 <div className="glass p-10 rounded-3xl max-w-2xl mx-auto border border-slate-700/50">
                     <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
                         <a
-                            href="mailto:contact@example.com"
+                            href="mailto:selvajayelango20@gmail.com"
                             className="flex items-center gap-3 px-8 py-4 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-xl transition-all hover:scale-105 w-full md:w-auto justify-center"
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
