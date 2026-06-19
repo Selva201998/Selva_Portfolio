@@ -1,142 +1,103 @@
 "use client";
-import { useState } from "react";
+
 import Image from "next/image";
 
 export default function Projects() {
-    const [filter, setFilter] = useState("All");
+  const projects = [
+    {
+      title: "Production-Grade Document Processing System",
+      description: "Designed an end-to-end automated ingestion system using an Agentic AI architecture with Human-in-the-Loop approval. Automated invoice routing and database entries from ingestion to archiving.",
+      tags: ["n8n", "FastAPI", "Qdrant", "Docker"],
+      image: "/images/customer-engagement-real.png",
+      category: "Agentic AI & MLOps"
+    },
+    {
+      title: "Multi-Agent Customer Service Voice AI",
+      description: "Built automated voice agents integrating real-time speech-to-text models and LLM routing. Synchronized data flows to HubSpot CRM via webhooks, accelerating customer support resolution speeds by 60%.",
+      tags: ["Retell AI", "FastAPI", "HubSpot", "Webhooks"],
+      image: "/images/customer-engagement.png",
+      category: "Voice AI & Integration"
+    },
+    {
+      title: "Deep Learning for Industrial Volume Estimation",
+      description: "Master's Thesis research at Bauhaus-Universität Weimar & MFPA. Developed and benchmarked convolutional and feature-based neural networks for automated volume estimation, standardizing model evaluation workflows.",
+      tags: ["Computer Vision", "PyTorch", "MLOps"],
+      image: "/images/crm-integration.png",
+      category: "Computer Vision"
+    }
+  ];
 
-    const projects = [
-        {
-            title: "AI-Powered Customer Engagement Agent",
-            category: "Automation",
-            description: "Comprehensive AI solution managing customer queries, voice interactions, and appointment booking via multiple channels.",
-            tags: ["GPT-4o", "n8n", "Whisper API"],
-            image: "/images/customer-engagement-real.png"
-        },
-        {
-            title: "Audio Report Summary Generator",
-            category: "Automation",
-            description: "Automated system that processes meeting audio to generate structured business reports and emails them instantly.",
-            tags: ["AssemblyAI", "GPT-4o-mini", "AWS"],
-            image: "/images/business-reporting-real.png"
-        },
-        {
-            title: "Real Estate Monitoring System",
-            category: "Real Estate",
-            description: "Hourly monitoring system to filter new real estate listings, de-duplicate data, and flag owner-direct leads.",
-            tags: ["Airtable", "Apify", "Python"],
-            image: "/images/real-estate-real.png"
-        },
-        {
-            title: "AI Real Estate CRM",
-            category: "Real Estate",
-            description: "Specialized CRM for real estate agents to manage leads, schedule visits, and gain predictive insights.",
-            tags: ["Lead Scoring", "Predictive Insights", "Automation"],
-            image: "/images/real-estate.png"
-        },
-        {
-            title: "AI Logistics Booking System",
-            category: "Automation",
-            description: "Smart transport management platform for fleet scheduling, cargo booking, and predictive route optimization.",
-            tags: ["Fleet Mgmt", "Route Opt", "Tracking"],
-            image: "/images/business-reporting.png"
-        },
-        {
-            title: "Intelligent CRM Integration",
-            category: "CRM",
-            description: "Backend workflows integrating various CRMs with AI agents for intelligent email categorization and task automation.",
-            tags: ["Python", "CRM APIs", "AI Agents"],
-            image: "/images/crm-integration.png"
-        },
-        {
-            title: "AI Chatbot & Virtual Agent",
-            category: "Automation",
-            description: "24/7 multilingual support chatbot for websites and apps, capable of automating FAQs and handling complex queries.",
-            tags: ["NLP", "Sentiment Analysis", "React"],
-            image: "/images/customer-engagement.png"
-        },
-        {
-            title: "Master Thesis: Volume Estimation",
-            category: "Research",
-            description: "Research on AI-driven non-destructive volume estimation of construction aggregates using 2D shadow image series.",
-            tags: ["Computer Vision", "Deep Learning", "3D CNN"],
-            image: "/images/crm-integration.png"
-        }
-    ];
+  return (
+    <section id="projects" className="py-28 px-6 md:px-12 relative overflow-hidden bg-slate-950/80">
+      {/* Ambient background lights */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#00f2fe]/5 rounded-full blur-[120px] -z-10 animate-pulse"></div>
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#39ff14]/5 rounded-full blur-[120px] -z-10 animate-pulse delay-1000"></div>
 
-    const categories = ["All", "Real Estate", "Automation", "CRM", "Research"];
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-20 space-y-4">
+          <span className="block text-xs font-semibold uppercase tracking-widest text-[#00f2fe] border-b border-[#00f2fe]/30 pb-1">
+            Projects
+          </span>
+          <h2 className="text-center text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+            Featured <span className="text-[#39ff14] text-glow-green">Projects</span>
+          </h2>
+          <p className="text-center text-slate-400 text-sm md:text-base max-w-xl mx-auto">
+            A showcase of production systems, automation architectures, and deep learning implementations.
+          </p>
+        </div>
 
-    const filteredProjects = filter === "All"
-        ? projects
-        : projects.filter(p => p.category === filter || (filter === "Automation" && p.category === "CRM"));
-
-    return (
-        <section id="projects" className="py-24 px-8 relative overflow-hidden bg-slate-950">
-            {/* Background Glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[100px] -z-10"></div>
-
-            <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-16">
-                    <h2 className="text-5xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 animate-fade-in">
-                        Featured Projects
-                    </h2>
-
-                    {/* Filter Buttons */}
-                    <div className="flex flex-wrap justify-center gap-3 animate-fade-in delay-100">
-                        {categories.map((cat) => (
-                            <button
-                                key={cat}
-                                onClick={() => setFilter(cat)}
-                                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${filter === cat
-                                        ? "bg-cyan-500 text-black shadow-[0_0_20px_rgba(0,188,212,0.4)]"
-                                        : "bg-slate-800/50 text-slate-400 hover:bg-slate-700 hover:text-white border border-slate-700"
-                                    }`}
-                            >
-                                {cat}
-                            </button>
-                        ))}
-                    </div>
+        {/* Responsive Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
+            <div
+              key={index}
+              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group h-full"
+            >
+              <div>
+                {/* Project Image Container */}
+                <div className="relative h-56 md:h-64 w-full overflow-hidden bg-slate-950">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-80"></div>
+                  
+                  {/* Category Tag */}
+                  <span className="absolute top-4 right-4 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#00f2fe] bg-[#050508]/80 backdrop-blur-md border border-[#00f2fe]/30 rounded-full">
+                    {project.category}
+                  </span>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredProjects.map((project, index) => (
-                        <div
-                            key={project.title}
-                            className="glass rounded-3xl overflow-hidden hover:border-cyan-400/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,188,212,0.15)] group animate-fade-in"
-                        >
-                            <div className="relative h-56 w-full overflow-hidden">
-                                <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent opacity-80"></div>
-                                <div className="absolute top-4 right-4 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-xs text-cyan-400 font-medium">
-                                    {project.category}
-                                </div>
-                            </div>
-
-                            <div className="p-6">
-                                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-cyan-400 transition-colors line-clamp-2">
-                                    {project.title}
-                                </h3>
-                                <p className="text-slate-400 mb-6 text-sm leading-relaxed line-clamp-3">
-                                    {project.description}
-                                </p>
-
-                                <div className="flex flex-wrap gap-2 mt-auto">
-                                    {project.tags.slice(0, 3).map((tag) => (
-                                        <span key={tag} className="px-2.5 py-1 bg-slate-800/50 border border-slate-700 text-slate-300 rounded-md text-xs">
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+                {/* Project Details */}
+                <div className="p-6 md:p-8 space-y-4">
+                  <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#00f2fe] transition-colors duration-300">
+                    {project.title}
+                  </h3>
+                  <p className="text-slate-400 text-sm md:text-base leading-relaxed font-light break-words">
+                    {project.description}
+                  </p>
                 </div>
+              </div>
+
+              {/* Visually Distinct Footer for Tech Stack Tags */}
+              <div className="px-6 md:px-8 py-5 bg-[#07070a] border-t border-slate-900 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 text-xs font-mono font-medium text-slate-300 bg-slate-950 border border-slate-800 rounded-md hover:border-[#39ff14]/30 hover:text-white transition-all duration-200 break-words"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
             </div>
-        </section>
-    );
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
+
